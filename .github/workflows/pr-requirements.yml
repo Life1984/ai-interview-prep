@@ -1,0 +1,29 @@
+name: Pull request requirements
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-requirements-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  description:
+    name: PR requirements
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      # Use the same trusted revision as this workflow. Never check out PR-head
+      # code in this pull_request_target workflow.
+      - name: Check out trusted validator
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - name: Validate description and required checklist
+        run: python3 .github/scripts/validate_pr.py --event-file "$GITHUB_EVENT_PATH"
+
