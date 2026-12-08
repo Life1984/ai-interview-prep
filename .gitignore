@@ -17,3 +17,5 @@ outputs/
 Thumbs.db
 data/raw/
 data/processed/
+models/
+__pycache__/
