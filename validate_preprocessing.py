@@ -22,14 +22,14 @@ import pandas as pd
 
 
 def comparable(text):
-    """Normalize formatting for comparisons"""
+    #Normalize formatting for comparisons
     text = unicodedata.normalize("NFKC", unescape(text))
     text = re.sub(r"[\u200b-\u200d\ufeff]", "", text)
     return " ".join(text.split()).casefold()
 
 
 class TitleParser(HTMLParser):
-    """Read the supplied dataset's NAME section, excluding the employment titles"""
+    #Read the supplied dataset's NAME section, excluding the employment titles
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -61,7 +61,7 @@ class TitleParser(HTMLParser):
 
 
 def starts_with_words(text, prefix):
-    # Require a complete prefix; IT must not match the beginning of ITALIAN.
+    #Require a complete prefix; IT must not match the beginning of ITALIAN.
     return re.match(re.escape(prefix) + r"(?=\s|$)", text) is not None
 
 
@@ -84,7 +84,7 @@ def find_title_candidates(original, cleaned):
         title = parser.headings[0]
         canonical_title = comparable(title)
         if not starts_with_words(comparable(raw["Resume_str"]), canonical_title):
-            # Some source texts already start at Summary/Objective/Work History.
+            #Some source texts already start at Summary/Objective/Work History
             continue
         checked += 1
         output_start = comparable(row["Resume_str"])
@@ -109,7 +109,7 @@ def main():
     args = parser.parse_args()
 
     try:
-        # String IDs avoid accidental numeric conversions during source matching.
+        #String IDs avoid accidental numeric conversions during source matching
         original = pd.read_csv(args.raw, dtype=str, keep_default_na=False)
         cleaned = pd.read_csv(args.cleaned, dtype=str, keep_default_na=False)
         required = {"ID", "Resume_str", "Category"}
