@@ -75,10 +75,25 @@ Download the [Kaggle Resume Dataset](https://www.kaggle.com/datasets/snehaanbhaw
 ```bash
 pip install pandas numpy scikit-learn
 python3 src/preprocessing.py
+python3 validate_preprocessing.py
 ```
+
+The preprocessing pipeline includes:
+
+- HTML-based resume title removal.
+- Text normalization and contact information removal.
+- Exact and near-duplicate removal.
+- Stratified dataset splitting.
+- Dataset integrity and title-removal validation.
 
 The processed dataset contains 2,477 resumes across 24 categories.
 
 - Training: 1,733 resumes (70%)
 - Validation: 372 resumes (15%)
 - Testing: 372 resumes (15%)
+
+All generated datasets are saved in `data/processed/`.
+
+Both models should use the same dataset splits for a fair comparison.
+
+If the validator reports possible title remnants, review `data/processed/title_review.csv` manually. Flagged records are not necessarily errors.

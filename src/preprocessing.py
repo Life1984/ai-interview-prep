@@ -167,6 +167,11 @@ def split_dataset(df):
     assert set(validation["Category"]) == set(df["Category"])
     assert set(test["Category"]) == set(df["Category"])
 
+    #verify no overlapping IDs  
+    assert set(train["ID"]).isdisjoint(validation["ID"])
+    assert set(train["ID"]).isdisjoint(test["ID"])
+    assert set(validation["ID"]).isdisjoint(test["ID"])
+
     # Save datasets
     train.to_csv("data/processed/train.csv", index=False)
     validation.to_csv("data/processed/validation.csv", index=False)
