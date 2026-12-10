@@ -1,15 +1,14 @@
 {
   "model": "TF-IDF + LinearSVC",
-  "accuracy": 0.6539,
-  "macro_f1": 0.6084,
-  "weighted_f1": 0.6365,
-  "baseline_accuracy": 0.0483,
-  "baseline_macro_f1": 0.0038,
-  "n_train": 1984,
-  "n_test": 497,
-  "official_split": false,
+  "accuracy": 0.7016,
+  "macro_f1": 0.6652,
+  "weighted_f1": 0.6903,
+  "baseline_accuracy": 0.0457,
+  "baseline_macro_f1": 0.0036,
+  "n_train": 1733,
+  "n_test": 372,
   "params": {
-    "clf__C": 1,
+    "clf__C": 5,
     "clf__class_weight": "balanced",
     "tfidf__min_df": 5,
     "tfidf__ngram_range": [

@@ -1,11 +1,10 @@
 {
-  "clf__C": 1,
+  "clf__C": 5,
   "clf__class_weight": "balanced",
   "tfidf__min_df": 5,
   "tfidf__ngram_range": [
     1,
     2
   ],
-  "cv_macro_f1": 0.598,
-  "official_split": false
+  "cv_macro_f1": 0.6098
 }
