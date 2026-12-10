@@ -1,0 +1,20 @@
+{
+  "model": "TF-IDF + LinearSVC",
+  "accuracy": 0.6539,
+  "macro_f1": 0.6084,
+  "weighted_f1": 0.6365,
+  "baseline_accuracy": 0.0483,
+  "baseline_macro_f1": 0.0038,
+  "n_train": 1984,
+  "n_test": 497,
+  "official_split": false,
+  "params": {
+    "clf__C": 1,
+    "clf__class_weight": "balanced",
+    "tfidf__min_df": 5,
+    "tfidf__ngram_range": [
+      1,
+      2
+    ]
+  }
+}
