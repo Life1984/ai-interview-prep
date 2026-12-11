@@ -1,0 +1,122 @@
+{
+  "ACCOUNTANT": {
+    "role": "How would you reconcile a bank statement with the general ledger when the ending balances differ?",
+    "scenario": "During the monthly close, two invoices appear to cover the same delivery. What would you check before posting an adjustment?",
+    "behavioral": "Tell me about a discrepancy you found in a set of financial records. How did you trace it and explain the correction?"
+  },
+  "ADVOCATE": {
+    "role": "How do you learn what outcome a client wants before speaking on their behalf?",
+    "scenario": "A client is being referred back and forth between two agencies. How would you help them get a clear next step while keeping them involved?",
+    "behavioral": "Tell me about a time someone disagreed with your proposed solution. How did their perspective change your approach?"
+  },
+  "AGRICULTURE": {
+    "role": "What field observations and records would help you distinguish an irrigation problem from a broader decline in crop performance?",
+    "scenario": "One section of a field is yielding less than the rest. What would you compare before changing a practice across the entire field?",
+    "behavioral": "Tell me about a time weather disrupted a planting or harvesting plan. How did you decide what to prioritize?"
+  },
+  "APPAREL": {
+    "role": "When you review a garment sample, how do you check its fit, construction, and measurements against the specification?",
+    "scenario": "A preproduction sample looks right but shrinks after washing. What would you investigate before approving the production run?",
+    "behavioral": "Describe a time you worked with a designer or supplier to resolve a disagreement about fit, fabric, or cost."
+  },
+  "ARTS": {
+    "role": "Choose a piece from your portfolio. How did the medium you used influence what the audience noticed first?",
+    "scenario": "You have half the exhibition space you expected. How would you adapt the selection or arrangement while preserving the idea behind the work?",
+    "behavioral": "Tell me about a critique that changed a piece you were making. What did you change, and what did you choose to keep?"
+  },
+  "AUTOMOBILE": {
+    "role": "How would you document an intermittent vehicle issue so another technician could reproduce it?",
+    "scenario": "A customer reports a vibration that was absent on the first road test. What information would you gather before recommending a repair?",
+    "behavioral": "Tell me about a time you explained a diagnostic finding to someone without an automotive background."
+  },
+  "AVIATION": {
+    "role": "What information should a shift handover include so the next aviation operations team can distinguish completed work from open items?",
+    "scenario": "A departure is approaching and two records disagree about whether a required check is complete. How would you handle the discrepancy and communicate the delay?",
+    "behavioral": "Tell me about a time you raised a safety concern despite schedule pressure. How did you follow up?"
+  },
+  "BANKING": {
+    "role": "How would you explain the difference between a posted balance and an available balance to a customer?",
+    "scenario": "A customer says a transaction is unfamiliar. How would you gather the facts, protect their information, and explain the next step?",
+    "behavioral": "Describe a time you resolved a customer concern while following a required verification process."
+  },
+  "BPO": {
+    "role": "In an outsourced support team, how would you use first-contact resolution and repeat-contact rates to assess service quality?",
+    "scenario": "Average call time falls, but customers start calling back about the same issue. How would you investigate the trade-off?",
+    "behavioral": "Tell me about a recurring issue you documented so another shift or client team could resolve it consistently."
+  },
+  "BUSINESS-DEVELOPMENT": {
+    "role": "What evidence would convince you that a potential partner offers a good fit beyond the size of its customer base?",
+    "scenario": "Two potential partners want a pilot, but you can support only one. How would you compare them and define success for the pilot?",
+    "behavioral": "Tell me about a partnership conversation that stalled. What did you learn about the other party's priorities?"
+  },
+  "CHEF": {
+    "role": "How do you plan prep quantities for a menu item when demand varies from one service to the next?",
+    "scenario": "Just before service, a key ingredient is unavailable. How would you revise the dish and communicate ingredient and allergen changes to the team?",
+    "behavioral": "Tell me about a service where one station fell behind. How did you coordinate the kitchen and what did you change afterward?"
+  },
+  "CONSTRUCTION": {
+    "role": "How do you identify which tasks on a construction schedule depend on a prior trade finishing or an inspection taking place?",
+    "scenario": "A delivery delay puts two trades out of sequence. What would you review before proposing a revised schedule?",
+    "behavioral": "Describe a time a drawing and the conditions on site did not match. How did you document the issue and get it resolved?"
+  },
+  "CONSULTANT": {
+    "role": "How would you turn a broad client concern such as 'our process is slow' into a question you can investigate?",
+    "scenario": "Two client teams give conflicting explanations for the same bottleneck. What evidence would you gather before recommending a change?",
+    "behavioral": "Tell me about a recommendation a client resisted. How did you respond, and what happened next?"
+  },
+  "DESIGNER": {
+    "role": "Choose a design from your portfolio. What user need shaped one specific decision, and how did you test that decision?",
+    "scenario": "Users consistently miss the primary action on a screen. How would you investigate the cause before redesigning it?",
+    "behavioral": "Tell me about a time engineering constraints changed a design. How did you preserve what mattered to users?"
+  },
+  "DIGITAL-MEDIA": {
+    "role": "Which metrics would tell you whether a video campaign attracted new subscribers rather than just more views?",
+    "scenario": "A post doubles traffic to a landing page, but sign-ups stay flat. What would you check first?",
+    "behavioral": "Tell me about a piece of content you revised after seeing audience feedback. How did you decide whether the revision helped?"
+  },
+  "ENGINEERING": {
+    "role": "How do you turn a requirement such as 'the device must be reliable' into a measurable acceptance test?",
+    "scenario": "A prototype passes the bench test but fails intermittently under real operating conditions. How would you narrow down the cause?",
+    "behavioral": "Describe a trade-off you made between cost, performance, and reliability. What evidence supported your choice?"
+  },
+  "FINANCE": {
+    "role": "How would you separate the effects of price, volume, and timing when explaining a variance from forecast?",
+    "scenario": "A forecast depends heavily on one growth assumption. How would you show decision-makers what happens if that assumption is wrong?",
+    "behavioral": "Tell me about a time new evidence changed your financial analysis. How did you explain the revision to a stakeholder?"
+  },
+  "FITNESS": {
+    "role": "How would you establish a useful baseline for a client's goals and choose measures that show progress over time?",
+    "scenario": "A client regularly misses a planned session because of their work schedule. How would you adapt the plan with them?",
+    "behavioral": "Tell me about a time your usual coaching cues did not work for someone. What did you try instead?"
+  },
+  "HEALTHCARE": {
+    "role": "What information should a handoff include so the receiving team knows which tasks are still open?",
+    "scenario": "A patient says they received conflicting appointment instructions. How would you verify the information and close the communication loop?",
+    "behavioral": "Tell me about a change you helped make to a patient-facing workflow. How did you know whether it helped?"
+  },
+  "HR": {
+    "role": "How would you turn a job requirement into a structured interview question that all candidates can be assessed against?",
+    "scenario": "Two interviewers score the same answer very differently. How would you use the scoring criteria to work through the disagreement?",
+    "behavioral": "Tell me about a time you helped a manager communicate a difficult workplace change. How did you find out what employees still needed?"
+  },
+  "INFORMATION-TECHNOLOGY": {
+    "role": "How would you distinguish a DNS problem from an application outage when a user cannot reach an internal service?",
+    "scenario": "After a software rollout, only one department loses access to a shared tool. What would you compare first, and why?",
+    "behavioral": "Tell me about a recurring support ticket you helped eliminate. What did you change, and how did you verify that it worked?"
+  },
+  "PUBLIC-RELATIONS": {
+    "role": "How would you decide whether a media placement reached the intended audience rather than simply generating impressions?",
+    "scenario": "A reporter asks for comment before your team has verified a disputed fact. How would you respond and coordinate the follow-up?",
+    "behavioral": "Tell me about a time you simplified a complicated message for the public. What did you do to keep it accurate?"
+  },
+  "SALES": {
+    "role": "Which discovery questions would help you distinguish a buyer's stated feature request from the problem they need to solve?",
+    "scenario": "A prospect liked the demo but has stopped responding. How would you decide whether to follow up, change the proposal, or close the opportunity?",
+    "behavioral": "Tell me about a deal you lost. What did you learn that changed how you qualified the next prospect?"
+  },
+  "TEACHER": {
+    "role": "How would you design a short assessment that distinguishes understanding a concept from memorizing a procedure?",
+    "scenario": "Half your class finishes an activity easily while the other half is stuck on the first step. How would you adjust the lesson?",
+    "behavioral": "Tell me about a time student work showed that your explanation had missed the mark. What did you change in the next lesson?"
+  }
+}
