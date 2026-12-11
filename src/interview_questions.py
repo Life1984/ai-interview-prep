@@ -4,12 +4,13 @@ File: interview_questions.py
 ---
 
 Actual file that is run.
-Category -> Questions = Ascii card
+Get Resume ID # -> Category -> Questions = Ascii card
 
 Retrieves the practice questions for one predicted resume category. 
 
 Examples (Repo Root):
 
+python src/interview_questions.py --list-ids 
 python src/interview_questions.py --resume-id 15479281
 python src/interview_questions.py --category "information technology"
 ---------------------------------------------------------------------
@@ -50,6 +51,25 @@ def recommend_questions(predicted_category: str) -> dict[str, str]:
         raise ValueError(f"No questions for {key!r}. Use --list to see supported categories.")
     #Return a fresh mapping so a caller cannot modify the shared bank by accident
     return {kind: bank[key][kind] for kind in QUESTION_KINDS}
+
+
+def available_resume_ids(path: Path) -> list[str]:
+    """List IDs with a single nonempty prediction, in CSV order."""
+    selectable = {}
+    with path.open(encoding="utf-8-sig", newline="") as source:
+        reader = csv.DictReader(source)
+        if not {"ID", "predicted"}.issubset(reader.fieldnames or ()):
+            raise ValueError(f"{path} must have ID and predicted columns.")
+        for row in reader:
+            resume_id = row["ID"]
+            if not resume_id or not resume_id.strip():
+                continue
+            # Keep the ID exactly as written (including leading zeros) for --resume-id.
+            if resume_id in selectable:
+                selectable[resume_id] = False  # Multiple rows make the lookup ambiguous.
+            else:
+                selectable[resume_id] = bool((row["predicted"] or "").strip())
+    return [resume_id for resume_id, valid in selectable.items() if valid]
 
 
 def predicted_category_for_id(path: Path, resume_id: str) -> str:
@@ -99,6 +119,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--resume-id", help="Use a saved prediction for this resume ID.")
+    mode.add_argument("--list-ids", action="store_true",
+                      help="List resume IDs in the predictions CSV, one per line.")
     mode.add_argument("--category", help="Preview questions for a field you choose.")
     mode.add_argument("--list", action="store_true", help="List supported fields.")
     parser.add_argument("--predictions", type=Path,
@@ -106,12 +128,19 @@ def main(argv=None):
     parser.add_argument("--plain", action="store_true",
                         help="Print questions without the ASCII frame.")
     args = parser.parse_args(argv)
-    if args.predictions is not None and args.resume_id is None:
-        parser.error("--predictions is used with --resume-id.")
+    if args.predictions is not None and args.resume_id is None and not args.list_ids:
+        parser.error("--predictions is used with --resume-id or --list-ids.")
 
     try:
         if args.list:
             print("\n".join(sorted(_bank())))
+            return
+        if args.list_ids:
+            path = args.predictions or MODEL1_PREDICTIONS
+            ids = available_resume_ids(path)
+            if not ids:
+                raise ValueError(f"No resume IDs with a unique, nonempty prediction in {path}.")
+            print("\n".join(ids))
             return
         if args.resume_id is not None:
             path = args.predictions or MODEL1_PREDICTIONS
