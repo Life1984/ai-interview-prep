@@ -2,7 +2,36 @@
 
 A Python project that will turn a resume and a job description into a focused interview preparation plan.
 
-**Project stage:** repository foundation. The application and model comparison are planned; no resume-analysis model is implemented yet.
+Run these commands from the repository root in PowerShell with Python 3.10 or newer. 
+
+```powershell
+# See which resume IDs have saved predictions.
+python src/interview_questions.py --list-ids
+
+# Open the practice card for one of those IDs.
+python src/interview_questions.py --resume-id 15479281
+```
+
+For resume `15479281`, the saved `predicted` value is `DIGITAL-MEDIA`. The script looks up that field in the [question bank](data/interview_questions.json) and displays three questions in an ASCII card: one role question, one scenario, and one behavioral question.
+
+This resume’s `true` label is `APPAREL`. That column is used to score the classifier; `predicted` is what selects the questions. Two resumes with the same predicted field receive the same three prompts.
+
+**Choose a field yourself.** Use `--list` to see available career fields and `--category` to practice one without a resume ID. Add `--plain` to print the questions without the ASCII border:
+
+```powershell
+python src/interview_questions.py --list
+python src/interview_questions.py --category "information technology" --plain
+```
+
+
+```powershell
+$predictions = "results/model2_test_predictions.csv"
+python src/interview_questions.py --predictions $predictions --list-ids
+
+$resumeId = Read-Host "Enter an ID from the list"
+python src/interview_questions.py --predictions $predictions --resume-id $resumeId
+```
+
 
 ## Project goals
 
