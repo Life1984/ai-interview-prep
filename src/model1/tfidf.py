@@ -37,14 +37,14 @@ def sanity_check(train_df, test_df):
 def build_vectorizer():
     return TfidfVectorizer(lowercase=True, stop_words="english", ngram_range=(1, 2), min_df=2, max_df=0.9, sublinear_tf=True,)
 
-def top_terms_per_cat(X, labes, feature_names, n=10):
+def top_terms_per_cat(X, labels, feature_names, n=10):
     labels = np.asarray(labels)
     rows = []
     for c in sorted(set(labels)):
-        mean_scores = np.asarray(X[labels == c].mean(axis=0).ravel())
+        mean_scores = np.asarray(X[labels == c].mean(axis=0)).ravel()
         top_idx = mean_scores.argsort()[::-1][:n]
-        rows.append({"category": c, "top_terms": ",".join(feature_names[i] for i in top_idx)})
-    return pd.DataFrame
+        rows.append({"category": c, "top_terms": ", ".join(feature_names[i] for i in top_idx)})
+    return pd.DataFrame(rows)
 
 def main():
     train_df, test_df = load_data()
@@ -59,8 +59,8 @@ def main():
     feature_names = vectorizer.get_feature_names_out()
     density = X_train.nnz / (X_train.shape[0] * X_train.shape[1])
 
-    print(f"vocabu size: {len(feature_names):,} terms")
-    print(f"X_train: {X_train.shape} | X_tesr: {X_test.shape} | non-zerp: {density:.2%}\n\n")
+    print(f"vocaburary size: {len(feature_names):,} terms")
+    print(f"X_train: {X_train.shape} | X_test: {X_test.shape} | non-zero: {density:.2%}\n\n")
 
     print("top TF_IDF terms per category:")
     table = top_terms_per_cat(X_train, train_df[LABEL_COL], feature_names)
