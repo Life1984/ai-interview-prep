@@ -25,10 +25,10 @@ Before comparing results, the team will define a shared prediction task, labeled
 
 - [x] Write the project overview and contribution instructions.
 - [x] Add a pull request template and automated completion checks.
-- [ ] Build resume and job-description parsing with sample documents.
-- [ ] Implement the SVM and Naive Bayes baselines.
-- [ ] Evaluate matching, gap detection, and interview-question usefulness.
-- [ ] Build the user interface and document the results.
+- [x] Build resume and job-description parsing with sample documents.
+- [x] Implement the SVM and Naive Bayes baselines.
+- [x] Evaluate matching, gap detection, and interview-question usefulness.
+- [x] Build the user interface and document the results.
 
 ## Pull request checklist and merge gate
 
